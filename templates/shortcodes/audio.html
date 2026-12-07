@@ -23,15 +23,15 @@
         <h2 class="inline-block font-medium">{{ title }}</h2>
         <p class="inline-block font-medium text-sm">{{ artist }}{% if artist and label %} | {% endif %}{{ label }}{% if (artist or label) and year %} | {% endif %}{{ year }}</p>
     </div>
-    <div class="audio-controls{{ id }} flex space-x-1">
+    <div class="audio-controls{{ id }} flex gap-1">
         <div class="play-div{{ id }} flex-none hover:text-fail-600">{{ res.audio_loading }}</div>
-        <div class="time-div{{ id }} flex-none pr-2">00:00 | {{ length }}</div>
+        <div class="flex-none pe-2"><span class="time-div{{ id }}" dir="ltr">00:00 | {{ length }}</span></div>
         <div class="flex-auto cursor-pointer select-none mt-2">
             <div class="progress-container{{ id }} w-full bg-primary-700 rounded-full h-2 dark:bg-neutral-200">
                 <div class="progress-bar{{ id }} bg-neutral-800 h-2 rounded-full hover:bg-fail-600" style="width: 0%"></div>
             </div>
         </div>
-        <div class="speaker-div{{ id }} flex-none pl-2 hover:text-fail-600"></div>
+        <div class="speaker-div{{ id }} flex-none ps-2 hover:text-fail-600"></div>
     </div>
     {%- if id == 1 -%}
         <script src="{{ get_url(path='/js/audio/howler.js') }}" integrity="sha384-{{ get_hash(path='/js/audio/howler.js') }}"></script>

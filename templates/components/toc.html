@@ -53,9 +53,9 @@
       {{<toc.render_items items={page.toc} min_level={min_level} max_level={max_level} />}}
     {%- endset -%}
     {%- if toc_body | trim | length > 0 -%}
-      <nav class="toc mt-6 mb-8 rounded-md border border-neutral-800 bg-neutral-900/40 p-4" aria-label="{{ res.toc_title }}">
-        <h2 class="mt-0 text-neutral-100">{{ res.toc_title }}</h2>
-        <div class="mt-2 text-neutral-300">
+      <nav class="toc mt-6 rounded-md border border-neutral-700 bg-neutral-900 p-4" aria-label="{{ res.toc_title }}">
+        <p class="font-semibold">{{ res.toc_title }}</p>
+        <div class="text-sm text-neutral-300">
           <ul>
             {{ toc_body | safe }}
           </ul>

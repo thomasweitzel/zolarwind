@@ -57,9 +57,10 @@ class AudioPlayer {
     // Progress bar
     this.progressContainer.addEventListener('click', (e) => {
       if (this.sound /* && this.sound.playing() */) {
-        const rect = e.target.getBoundingClientRect();
-        const pos_x = e.clientX - rect.left;
-        const p = (pos_x / this.progressContainer.offsetWidth) || 0;
+        const rect = this.progressContainer.getBoundingClientRect();
+        const rtl = getComputedStyle(this.progressContainer).direction === 'rtl';
+        const position = rtl ? rect.right - e.clientX : e.clientX - rect.left;
+        const p = rect.width ? Math.max(0, Math.min(1, position / rect.width)) : 0;
         this.sound.seek(this.sound.duration() * p);
         setTimeout(() => this.step(), 100);
       }

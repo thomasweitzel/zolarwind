@@ -20,7 +20,7 @@
             </a>
           </div>
           <div class="hidden md:block">
-            <div class="ml-8 flex items-center space-x-2">
+            <div class="ms-8 flex items-center gap-2">
               {% if config.extra.menu_pages %}
                 {% for entry in config.extra.menu_pages %}
                   {% if entry.url == current_path %}
@@ -41,7 +41,7 @@
             </div>
           </div>
         </div>
-        <div class="-mr-2 flex items-center space-x-1 md:hidden">
+        <div class="-me-2 flex items-center gap-1 md:hidden">
           {% if config.build_search_index %}
             <a href="{{ get_url(path='/pages/search/') }}" aria-label="{{ res.aria_search }}" title="{{ res.search_title }}" class="inline-flex items-center justify-center p-2 rounded-md text-neutral-200 hover:text-neutral-50 hover:bg-neutral-700 focus:outline-none focus:bg-neutral-200 focus:text-neutral-800">
               <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -50,31 +50,25 @@
             </a>
           {% endif %}
           {% include "partials/toggle-theme.html" %}
-          <button id="toggleMobileMenu" class="icon inline-flex items-center justify-center p-2 rounded-md text-neutral-200 hover:text-neutral-50 hover:bg-neutral-700 focus:outline-none focus:bg-neutral-200 focus:text-neutral-800" aria-label="{{ res.aria_menu }}">
-            <span id="mobile-icon-menu-unselected">
-              <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            </span>
-            <span id="mobile-icon-menu-selected" class="hidden">
-              <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </span>
-          </button>
+          {% if config.extra.menu_pages %}
+          <details class="site-menu relative">
+            <summary class="inline-flex cursor-pointer items-center justify-center rounded-md p-2 text-neutral-200 hover:bg-neutral-700 hover:text-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400" aria-label="{{ res.aria_menu }}">
+              <svg class="menu-open h-6 w-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+              <svg class="menu-close h-6 w-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </summary>
+            <div class="absolute end-0 top-full z-20 min-w-48 rounded-md border border-neutral-700 bg-neutral-950 px-2 pt-2 pb-3 shadow-md">
+              {% for entry in config.extra.menu_pages %}
+                {% if entry.url == current_path %}
+                  <span aria-current="page" class="block px-3 py-2 rounded-md font-medium text-neutral-200 bg-neutral-800">{{ entry.title }}</span>
+                {% else %}
+                  <a class="mt-1 block px-3 py-2 rounded-md font-medium text-neutral-200 hover:text-neutral-50 hover:bg-neutral-700 focus:outline-none focus:text-neutral-800 focus:bg-neutral-200" href="{{ get_url(path=entry.url) }}" title="{{ entry.title }}">{{ entry.title }}</a>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </details>
+          {% endif %}
         </div>
       </div>
     </div>
-    {% if config.extra.menu_pages %}
-      <div id="mobile-menu" class="hidden md:hidden px-2 pt-2 pb-3 sm:px-3">
-        {% for entry in config.extra.menu_pages %}
-          {% if entry.url == current_path %}
-            <span aria-current="page" class="block px-3 py-2 rounded-md font-medium text-neutral-200 bg-neutral-800 focus:outline-none focus:text-neutral-950 focus:bg-neutral-300">{{ entry.title }}</span>
-          {% else %}
-            <a class="mt-1 block px-3 py-2 rounded-md font-medium text-neutral-200 hover:text-neutral-50 hover:bg-neutral-700 focus:outline-none focus:text-neutral-800 focus:bg-neutral-200" href="{{ get_url(path=entry.url) }}" title="{{ entry.title }}">{{ entry.title }}</a>
-          {% endif %}
-        {% endfor %}
-      </div>
-    {% endif %}
   </nav>
 </header>

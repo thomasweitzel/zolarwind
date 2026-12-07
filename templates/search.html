@@ -28,13 +28,13 @@
           autofocus
           placeholder="{{ res.search_placeholder }}"
           aria-label="{{ res.search_input_label }}"
-          class="w-full appearance-none rounded-md bg-neutral-900 border border-neutral-700 px-4 py-3 pr-10 text-neutral-200 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-primary-300"
+          class="w-full appearance-none rounded-md bg-neutral-900 border border-neutral-700 px-4 py-3 pe-10 text-neutral-200 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-primary-300"
         />
         <button
           id="search-clear"
           type="button"
           aria-label="{{ res.search_clear_label }}"
-          class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-neutral-300"
+          class="hidden absolute end-3 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-neutral-300"
         >
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="6" y1="6" x2="18" y2="18" />
@@ -47,7 +47,7 @@
       <div id="search-results" class="mt-6 grid grid-cols-1 gap-4"></div>
       <nav id="search-pagination" class="mt-6 flex flex-wrap gap-2" aria-label="{{ res.search_pagination_label }}"></nav>
       <template id="search-result-template">
-        <article class="flex flex-col rounded-md shadow-md overflow-hidden shadow-neutral-800 bg-neutral-900 border-neutral-900 border-1">
+        <article class="flex flex-col rounded-md overflow-hidden bg-neutral-900 border-neutral-700 border-1">
           <div class="flex-1 p-6 flex flex-col justify-between">
             <div class="flex-1">
               <a data-search-link class="block">
